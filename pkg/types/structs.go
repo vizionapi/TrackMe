@@ -106,8 +106,16 @@ type TCPIPDetails struct {
 	TCP       TCPDetails `json:"tcp,omitempty"`
 }
 
+type GeoIPInfo struct {
+	IP          string `json:"ip"`
+	Country     string `json:"country"`
+	CountryCode string `json:"country_code"`
+	City        string `json:"city"`
+	ASN         uint   `json:"asn"`
+	ASNOrg      string `json:"asn_org"`
+}
+
 type Response struct {
-	Donate      string        `json:"donate"`
 	IP          string        `json:"ip"`
 	HTTPVersion string        `json:"http_version"`
 	Path        string        `json:"-"`
@@ -118,6 +126,7 @@ type Response struct {
 	Http2       *Http2Details `json:"http2,omitempty"`
 	Http3       *Http3Details `json:"http3,omitempty"`
 	TCPIP       TCPIPDetails  `json:"tcpip,omitempty"`
+	GeoIP       GeoIPInfo     `json:"geoip"`
 }
 
 func (res Response) ToJson() string {

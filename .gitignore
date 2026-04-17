@@ -13,3 +13,6 @@ adminKey
 crashes.txt
 cmd/cmd
 tmp
+.ralph/
+geoip-data/
+vendor/
